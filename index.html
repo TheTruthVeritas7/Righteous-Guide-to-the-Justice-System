@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Righteous Guide to the Justice System — Full Web App (V1)</title>
+  <title>Righteous Guide to the Justice System — Complete Web App</title>
   <style>
     :root {
       --bg-color: #160505;
@@ -284,6 +284,40 @@
       margin-bottom: 12px;
     }
 
+    .forms-panel {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--accent-red);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .forms-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .form-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .form-card h4 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+    }
+
+    .form-card a {
+      color: var(--accent-bright);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
     .bold-red-footer {
       color: #8A0303;
       font-weight: 800;
@@ -382,6 +416,21 @@
     .hidden {
       display: none;
     }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .top-actions, .toolbar, .protocol-map, .audio-bar, .side-drawer, button {
+        display: none !important;
+      }
+      .main-pane, .section-entry, .forms-panel, .form-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+    }
   </style>
 </head>
 <body data-theme="blood-red">
@@ -398,6 +447,7 @@
         </div>
       </div>
       <div class="top-actions">
+        <button id="printPageBtn" type="button">Print View / Forms</button>
         <button id="exportTextBtn" type="button">Export Clean Text</button>
         <button id="downloadZipBtn" type="button">Download .ZIP Package</button>
         <button id="mobileInstallBtn" class="secondary-btn" type="button">Mobile / Offline Guide</button>
@@ -426,6 +476,7 @@
           <option value="continuous">Continuous Beginning-to-End Reader</option>
           <option value="dual-track">Dual-Track / Step Guide</option>
           <option value="parallel">Parallel Comparison View</option>
+          <option value="forms">Printable Forms &amp; Official Links</option>
         </select>
       </div>
 
@@ -444,7 +495,7 @@
 
       <div class="control-group">
         <label for="searchInput">Keyword / Statute / Card Search</label>
-        <input id="searchInput" type="search" placeholder="Search steps, dockets, remedies, cards..." />
+        <input id="searchInput" type="search" placeholder="Search steps, dockets, remedies, forms..." />
       </div>
 
       <div class="control-group">
@@ -495,7 +546,7 @@
           <strong>Judicial Dockets:</strong> Track court filings, docket status, hearings, appeals, and orders separately from administrative clocks.
         </div>
         <div class="split-box">
-          <strong>Supervision &amp; Custody Records:</strong> Verify custody release/surrender dates, probation/parole discharge status, and supervision conditions.
+          <strong>Supervision &amp; Custody Records:</strong> Verify custody release/surrender dates, supervision/parole discharge status, and supervision conditions.
         </div>
         <div class="split-box">
           <strong>Licensing &amp; Administrative Ledgers:</strong> Audit agency suspensions, restoration requirements, and statutory/administrative timelines independently.
@@ -545,6 +596,45 @@
         </div>
 
         <div id="guideContainer"></div>
+
+        <section class="forms-panel" aria-label="Printable Official Forms and Portals">
+          <h3 style="margin-top: 0;">Free Official Form Portals &amp; Jurisdiction Directories</h3>
+          <p style="margin-top: 0; font-size: 0.92rem;">
+            Direct free directories to official federal, state, local court, and licensing/DMV portals so users can look up their own jurisdiction and download or print forms directly.
+          </p>
+          <div class="forms-list">
+            <div class="form-card">
+              <h4>U.S. Courts Official Forms (Federal)</h4>
+              <p style="font-size: 0.88rem;">Federal civil, criminal, appellate, and pro se forms.</p>
+              <a href="https://www.uscourts.gov/forms-rules/forms" target="_blank" rel="noopener noreferrer">uscourts.gov/forms-rules/forms</a>
+            </div>
+            <div class="form-card">
+              <h4>50-State Court &amp; Self-Help Directory (NCSC)</h4>
+              <p style="font-size: 0.88rem;">National directory of state court portals, self-help centers, and local court links.</p>
+              <a href="https://www.ncsc.org/information-and-resources/state-court-websites" target="_blank" rel="noopener noreferrer">ncsc.org State Court Websites</a>
+            </div>
+            <div class="form-card">
+              <h4>Legal Services Corporation (LSC) Legal Aid Finder</h4>
+              <p style="font-size: 0.88rem;">Nationwide directory to locate free or low-cost civil legal aid by state or ZIP code.</p>
+              <a href="https://www.lsc.gov/about-lsc/what-we-do/grants-grantees-and-recruiting/find-legal-aid" target="_blank" rel="noopener noreferrer">lsc.gov Find Legal Aid</a>
+            </div>
+            <div class="form-card">
+              <h4>USA.gov State &amp; Local Government / DMV Directory</h4>
+              <p style="font-size: 0.88rem;">Official directory to reach state agencies, licensing/DMV offices, and local records.</p>
+              <a href="https://www.usa.gov/state-governments" target="_blank" rel="noopener noreferrer">usa.gov State Governments</a>
+            </div>
+          </div>
+
+          <div class="form-card" style="margin-top: 12px;">
+            <h4>Printable Record-Preservation &amp; Service Checklist (Template)</h4>
+            <pre style="white-space: pre-wrap; font-family: inherit; font-size: 0.88rem; margin: 6px 0 0 0;">TITLE OF FILING / NOTICE: ___________________________  DOCKET / AGENCY REF: ___________________
+DATE OF NOTICE / SERVICE: _________________________  JURISDICTION / VENUE: ___________________
+1. Print single-sided on 8.5" x 11" paper; sign and date in ink.
+2. Verify docket status, supervision/custody status, and licensing/administrative status separately.
+3. Attach proof/certificate of service and retain a complete date-stamped or tracked personal copy.</pre>
+          </div>
+          <div class="bold-red-footer">END OF PRINTABLE FORMS &amp; OFFICIAL LINKS</div>
+        </section>
       </main>
 
       <aside id="sideDrawer" class="side-drawer hidden" aria-label="Companion Checklists and Local Case Scratchpad">
@@ -833,9 +923,9 @@
     };
 
     const STORAGE_KEYS = {
-      scratchpad: "rgjs_v1_scratchpad",
-      bookmarks: "rgjs_v1_bookmarks",
-      position: "rgjs_v1_position"
+      scratchpad: "rgjs_v3_scratchpad",
+      bookmarks: "rgjs_v3_bookmarks",
+      position: "rgjs_v3_position"
     };
 
     const editionSelect = document.getElementById("editionSelect");
@@ -861,6 +951,7 @@
     const saveScratchpadBtn = document.getElementById("saveScratchpadBtn");
     const exportScratchpadBtn = document.getElementById("exportScratchpadBtn");
     const bookmarksList = document.getElementById("bookmarksList");
+    const printPageBtn = document.getElementById("printPageBtn");
     const exportTextBtn = document.getElementById("exportTextBtn");
     const downloadZipBtn = document.getElementById("downloadZipBtn");
     const mobileInstallBtn = document.getElementById("mobileInstallBtn");
@@ -956,6 +1047,14 @@
 
       parallelControls.classList.toggle("hidden", mode !== "parallel");
       continuousAudioBar.classList.toggle("hidden", mode !== "continuous");
+
+      if (mode === "forms") {
+        guideContainer.innerHTML = `
+          <h2>Printable Forms &amp; Official Portals (${escapeHtml(primaryEd.label)})</h2>
+          <p>Scroll down to the Free Official Form Portals &amp; Jurisdiction Directories panel below or click <strong>Print View / Forms</strong> to print.</p>
+        `;
+        return;
+      }
 
       if (mode === "parallel") {
         const compareType = compareModeSelect.value;
@@ -1225,6 +1324,10 @@
       );
     });
 
+    printPageBtn.addEventListener("click", () => {
+      window.print();
+    });
+
     exportTextBtn.addEventListener("click", () => {
       triggerDownload(
         "Righteous-Guide-to-the-Justice-System-Clean.txt",
@@ -1235,7 +1338,7 @@
 
     downloadZipBtn.addEventListener("click", () => {
       const readmeText = [
-        "Righteous Guide to the Justice System — Web App Package (V1)",
+        "Righteous Guide to the Justice System — Web App Package (V3)",
         "Author: The Truth with Veritas",
         "Publisher: God by Design",
         "Free-use edition. No paywalls or copyright restrictions apply.",
@@ -1251,7 +1354,7 @@
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Righteous-Guide-to-the-Justice-System-V1.zip";
+      a.download = "Righteous-Guide-to-the-Justice-System-V3.zip";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
