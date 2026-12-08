@@ -3,104 +3,1288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Righteous Guide to the Justice System</title>
+  <title>Righteous Guide to the Justice System — Full Web App (V1)</title>
   <style>
+    :root {
+      --bg-color: #160505;
+      --surface-color: #240808;
+      --surface-alt: #2e0b0b;
+      --accent-red: #8A0303;
+      --accent-bright: #c91818;
+      --text-color: #8A0303;
+      --muted-text: #a84242;
+      --border-color: #5c1111;
+      --font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body[data-theme="high-contrast"] {
+      --bg-color: #09090b;
+      --surface-color: #141418;
+      --surface-alt: #1c1c22;
+      --accent-red: #8A0303;
+      --accent-bright: #ef4444;
+      --text-color: #f8fafc;
+      --muted-text: #cbd5e1;
+      --border-color: #3f3f46;
+    }
+
+    body[data-theme="dark-parchment"] {
+      --bg-color: #1a130c;
+      --surface-color: #261c12;
+      --surface-alt: #322518;
+      --accent-red: #8A0303;
+      --accent-bright: #b91c1c;
+      --text-color: #e7dcc8;
+      --muted-text: #c2b299;
+      --border-color: #59432c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      background: #111418;
-      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-family);
+      line-height: 1.65;
     }
-    header {
-      text-align: center;
-      margin-bottom: 24px;
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
     }
-    header img {
-      max-width: 180px;
-      height: auto;
-      border-radius: 12px;
-      margin-bottom: 12px;
+
+    .app-header {
+      background-color: var(--surface-color);
+      border: 2px solid var(--accent-red);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .meta {
-      color: #cbd5e1;
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 420px;
+    }
+
+    .emblem-box {
+      width: 84px;
+      height: 84px;
+      min-width: 84px;
+      border: 2px solid var(--accent-red);
+      border-radius: 10px;
+      background-color: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .title-block h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.65rem;
+      color: var(--accent-red);
+    }
+
+    body[data-theme="high-contrast"] .title-block h1,
+    body[data-theme="dark-parchment"] .title-block h1 {
+      color: var(--accent-bright);
+    }
+
+    .imprint-line {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      margin-bottom: 4px;
+    }
+
+    .free-use-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-red);
+      background-color: var(--surface-alt);
+      color: var(--text-color);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
       font-size: 0.95rem;
     }
-    .controls {
-      margin: 20px 0;
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    select, button {
-      padding: 8px 14px;
-      font-size: 1rem;
+
+    button {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      border: 1px solid var(--accent-bright);
       border-radius: 6px;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
+      padding: 8px 14px;
       cursor: pointer;
+      font-weight: 600;
     }
-    pre {
-      background: #0b0e12;
-      border: 1px solid #334155;
+
+    button:hover {
+      background-color: var(--accent-bright);
+    }
+
+    button.secondary-btn {
+      background-color: var(--surface-alt);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+    }
+
+    .toolbar {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--muted-text);
+    }
+
+    .control-group select,
+    .control-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-alt);
+      color: var(--text-color);
+    }
+
+    .protocol-map {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 16px;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      color: #e2e8f0;
+      margin-bottom: 18px;
     }
-  </style>
-</head>
-<body>
-  <header>
-    <img src="veritas_unlocked_cropcircle_logo_1796166973030.jpg" alt="Veritas Unlocked Logo" />
-    <h1>Righteous Guide to the Justice System</h1>
-    <div class="meta">
-      <div><strong>Author:</strong> The Truth with Veritas</div>
-      <div><strong>Publisher:</strong> God by Design</div>
-      <div>Free-use edition. No paywalls or copyright restrictions apply.</div>
-    </div>
-  </header>
 
-  <div class="controls">
-    <label for="editionSelect"><strong>Edition:</strong></label>
-    <select id="editionSelect">
-      <option value="en_edition.json">English (en_edition.json)</option>
-      <option value="es_edition.json">Spanish (es_edition.json)</option>
-      <option value="ar_edition.json">Arabic (ar_edition.json)</option>
-      <option value="nv_edition.json">Navajo (nv_edition.json)</option>
-      <option value="vi_edition.json">Vietnamese (vi_edition.json)</option>
-      <option value="kjv_edition.json">KJV (kjv_edition.json)</option>
-    </select>
-    <button id="loadBtn" type="button">Load Edition</button>
-  </div>
+    .protocol-map h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.15rem;
+      color: var(--accent-red);
+    }
 
-  <pre id="output">Select an edition and click "Load Edition" to view its JSON contents.</pre>
+    body[data-theme="high-contrast"] .protocol-map h2,
+    body[data-theme="dark-parchment"] .protocol-map h2 {
+      color: var(--accent-bright);
+    }
 
-  <script>
-    const selectEl = document.getElementById("editionSelect");
-    const loadBtn = document.getElementById("loadBtn");
-    const outputEl = document.getElementById("output");
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-    async function loadEdition(file) {
-      outputEl.textContent = "Loading " + file + "...";
-      try {
-        const res = await fetch(file);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        outputEl.textContent = JSON.stringify(data, null, 2);
-      } catch (err) {
-        outputEl.textContent = "Could not load " + file + ": " + err.message;
+    .step-card {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .step-card strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .split-system-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .split-box {
+      background-color: var(--surface-alt);
+      border-left: 4px solid var(--accent-red);
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .workspace-grid.with-drawer {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid.with-drawer {
+        grid-template-columns: 1fr;
       }
     }
 
-    loadBtn.addEventListener("click", () => loadEdition(selectEl.value));
-    loadEdition(selectEl.value);
+    .main-pane {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .section-entry {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-entry h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.25rem;
+    }
+
+    .section-meta {
+      font-size: 0.82rem;
+      color: var(--muted-text);
+      margin-bottom: 10px;
+    }
+
+    .section-body {
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .bold-red-footer {
+      color: #8A0303;
+      font-weight: 800;
+      border-top: 2px solid #8A0303;
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    .parallel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .parallel-col {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .audio-bar {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-drawer {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px;
+      height: fit-content;
+    }
+
+    .author-disclaimer {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--accent-red);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    .scratchpad-area {
+      width: 100%;
+      min-height: 130px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-alt);
+      color: var(--text-color);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .checklist-list {
+      padding-left: 18px;
+      margin: 8px 0 16px 0;
+      font-size: 0.92rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--surface-color);
+      border: 2px solid var(--accent-red);
+      border-radius: 8px;
+      max-width: 640px;
+      width: 100%;
+      padding: 22px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body data-theme="blood-red">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="emblem-box">
+          <img src="veritas_unlocked_cropcircle_logo_1796166973030.jpg" alt="Veritas 7 Unlocked Emblem" />
+        </div>
+        <div class="title-block">
+          <h1>Righteous Guide to the Justice System</h1>
+          <div class="imprint-line">Author: The Truth with Veritas &bull; Publisher: God by Design</div>
+          <span class="free-use-badge">Free-Use Edition &bull; No Paywalls or Copyright Restrictions</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="exportTextBtn" type="button">Export Clean Text</button>
+        <button id="downloadZipBtn" type="button">Download .ZIP Package</button>
+        <button id="mobileInstallBtn" class="secondary-btn" type="button">Mobile / Offline Guide</button>
+        <button id="toggleDrawerBtn" class="secondary-btn" type="button">Notes &amp; Scratchpad</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="App Navigation and Display Controls">
+      <div class="control-group">
+        <label for="editionSelect">Primary Edition</label>
+        <select id="editionSelect">
+          <option value="en">English (Verified Clean)</option>
+          <option value="es">Spanish (Verified Clean)</option>
+          <option value="zh">Chinese</option>
+          <option value="vi">Vietnamese</option>
+          <option value="ar">Arabic (RTL)</option>
+          <option value="nv">Navajo (Verified Clean)</option>
+          <option value="kjv">King James Version (Verified Clean)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="modeSelect">Reading &amp; Lookup Mode</label>
+        <select id="modeSelect">
+          <option value="lookup">Reference &amp; Jurisdiction Lookup</option>
+          <option value="continuous">Continuous Beginning-to-End Reader</option>
+          <option value="dual-track">Dual-Track / Step Guide</option>
+          <option value="parallel">Parallel Comparison View</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="trackFilter">Track Filter</label>
+        <select id="trackFilter">
+          <option value="all">All Tracks &amp; Sections</option>
+          <option value="front">Dedication &amp; Preface</option>
+          <option value="personal">Part I — Personal Use (Steps 1–5)</option>
+          <option value="legal">Part II — Legal Use (Counsel)</option>
+          <option value="judicial">Judicial Alignment Note</option>
+          <option value="reference">Part III — Jurisdiction &amp; 6-Field Cards</option>
+          <option value="closing">Conclusion &amp; Closing Prayer</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="searchInput">Keyword / Statute / Card Search</label>
+        <input id="searchInput" type="search" placeholder="Search steps, dockets, remedies, cards..." />
+      </div>
+
+      <div class="control-group">
+        <label for="themeSelect">Theme &amp; Contrast</label>
+        <select id="themeSelect">
+          <option value="blood-red">Blood-Red Default (#8A0303)</option>
+          <option value="high-contrast">High-Contrast Dark</option>
+          <option value="dark-parchment">Dark Parchment</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="fontSelect">Typography</label>
+        <select id="fontSelect">
+          <option value='Georgia, "Times New Roman", serif'>Serif (Georgia)</option>
+          <option value='Arial, Helvetica, sans-serif'>Sans-Serif (Arial)</option>
+          <option value='"Courier New", Courier, monospace'>Monospace</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="protocol-map" aria-label="Interactive 5-Step and Split-System Visual Map">
+      <h2>5-Step Protocol &amp; Split-System Audit Map</h2>
+      <div class="steps-grid">
+        <div class="step-card" data-jump="step-1">
+          <strong>Step 1</strong>
+          <span>Intake, Posture &amp; Split-System Audit</span>
+        </div>
+        <div class="step-card" data-jump="step-2">
+          <strong>Step 2</strong>
+          <span>Non-Waiver, Silence &amp; Conscience Shield</span>
+        </div>
+        <div class="step-card" data-jump="step-3">
+          <strong>Step 3</strong>
+          <span>Evidence Preservation, Discovery &amp; Records</span>
+        </div>
+        <div class="step-card" data-jump="step-4">
+          <strong>Step 4</strong>
+          <span>Targeted Remedy, Appeal &amp; Challenge</span>
+        </div>
+        <div class="step-card" data-jump="step-5">
+          <strong>Step 5</strong>
+          <span>Print, Sign, Copy, Serve &amp; Hearing</span>
+        </div>
+      </div>
+      <div class="split-system-bar">
+        <div class="split-box">
+          <strong>Judicial Dockets:</strong> Track court filings, docket status, hearings, appeals, and orders separately from administrative clocks.
+        </div>
+        <div class="split-box">
+          <strong>Supervision &amp; Custody Records:</strong> Verify custody release/surrender dates, probation/parole discharge status, and supervision conditions.
+        </div>
+        <div class="split-box">
+          <strong>Licensing &amp; Administrative Ledgers:</strong> Audit agency suspensions, restoration requirements, and statutory/administrative timelines independently.
+        </div>
+      </div>
+    </section>
+
+    <div id="workspaceGrid" class="workspace-grid">
+      <main id="mainPane" class="main-pane">
+        <div id="parallelControls" class="toolbar hidden" style="margin-bottom: 16px;">
+          <div class="control-group">
+            <label for="compareModeSelect">Comparison Mode</label>
+            <select id="compareModeSelect">
+              <option value="languages">Side-by-Side Languages</option>
+              <option value="tracks">Personal Use vs. Legal Use Track</option>
+            </select>
+          </div>
+          <div id="secondaryLangGroup" class="control-group">
+            <label for="secondaryLangSelect">Second Language</label>
+            <select id="secondaryLangSelect">
+              <option value="es">Spanish</option>
+              <option value="en">English</option>
+              <option value="zh">Chinese</option>
+              <option value="vi">Vietnamese</option>
+              <option value="ar">Arabic</option>
+              <option value="nv">Navajo</option>
+              <option value="kjv">King James Version</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="continuousAudioBar" class="audio-bar hidden">
+          <div>
+            <strong>Offline Read-Aloud Narration:</strong>
+            <span id="audioStatus">Ready</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <label for="speechRateSelect" class="control-group" style="margin: 0;">Speed:</label>
+            <select id="speechRateSelect">
+              <option value="0.85">0.85x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+            <button id="playAudioBtn" type="button">Read Aloud</button>
+            <button id="stopAudioBtn" class="secondary-btn" type="button">Stop</button>
+          </div>
+        </div>
+
+        <div id="guideContainer"></div>
+      </main>
+
+      <aside id="sideDrawer" class="side-drawer hidden" aria-label="Companion Checklists and Local Case Scratchpad">
+        <div class="author-disclaimer">
+          "These are the author's definitions and opinions, and he could be wrong. After all, he's only human."
+        </div>
+
+        <h3>Split-System &amp; Filing Checklists</h3>
+        <ul class="checklist-list">
+          <li>Cross-check judicial docket entries against supervision/custody and licensing/administrative records.</li>
+          <li>Preserve time-sensitive records, video/audio, and certifications before routine retention cycles expire.</li>
+          <li>Print single-sided, sign/date cleanly, assemble complete service copies, and verify hearing/filing rules.</li>
+        </ul>
+
+        <h3>Personal Case Scratchpad &amp; Bookmarks (Device Local)</h3>
+        <p style="font-size: 0.85rem; color: var(--muted-text); margin-top: 0;">
+          Stored locally in your browser (localStorage) without modifying read-only guide text.
+        </p>
+        <div id="bookmarksList" style="margin-bottom: 10px; font-size: 0.88rem;"></div>
+        <textarea id="scratchpadInput" class="scratchpad-area" placeholder="Record docket numbers, dates, reminders, and local case notes..."></textarea>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="saveScratchpadBtn" type="button">Save Notes</button>
+          <button id="exportScratchpadBtn" class="secondary-btn" type="button">Export Notes</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="mobileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mobileModalTitle">
+    <div class="modal-card">
+      <h2 id="mobileModalTitle" style="margin-top: 0;">Mobile, Tablet &amp; Offline Access</h2>
+      <p><strong>iPhone / iPad (Safari):</strong> Tap Share and choose <em>Add to Home Screen</em> for quick app-like access.</p>
+      <p><strong>Android (Chrome):</strong> Tap the menu icon and choose <em>Add to Home screen</em> or <em>Install app</em>.</p>
+      <p><strong>Offline Audio &amp; Package Export:</strong> Use <em>Read Aloud</em> in Continuous Reader mode for device speech synthesis, and use <em>Download .ZIP Package</em> or <em>Export Clean Text</em> to save a metadata-free copy.</p>
+      <button id="closeModalBtn" type="button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const EDITIONS = {
+      en: {
+        label: "English (Verified Clean)",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "Free-Use Notice & Dedication",
+            subtitle: "Faith, God & Brotherhood — Including A Note of True Love & Faith",
+            body: "Free-use edition. No paywalls or copyright restrictions apply. Dedicated to faith, God, and brotherhood, including A Note of True Love & Faith within the broader dedication to God and love."
+          },
+          {
+            id: "preface-individual",
+            track: "front",
+            title: "Preface — For Individuals (Personal Use Track)",
+            subtitle: "Self-Guided Individual Process",
+            body: "Written in clear, everyday language to help individuals navigate legal and administrative processes, inspect dockets alongside supervision/custody and licensing records, avoid uninformed pleas or waivers, and use the reference index."
+          },
+          {
+            id: "preface-legal",
+            track: "legal",
+            title: "Part II — Legal Use: Practitioner & Counsel Alignment",
+            subtitle: "For Legal People — Reshaping Representation & Standing Alignment Standard",
+            body: "Addresses legal practitioners and counsel on protecting clients thoroughly, honoring due process and righteousness, performing split-system and preservation checks, and upholding the standing alignment standard ('No Other Book Before It')."
+          },
+          {
+            id: "judicial-note",
+            track: "judicial",
+            title: "Note on Judicial Alignment (Judges — Outside Main Body)",
+            subtitle: "Standing & Post-Adjournment Discretion",
+            body: "Outlines judicial alignment with due process and righteousness, including post-adjournment discretion regarding private off-the-record spoken prayer when aligned."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "Part I, Step 1: Intake, Posture & Split-System Audit",
+            subtitle: "Personal Use Track — Step 1 of 5",
+            body: "Map every docket, supervision/custody record, and licensing/administrative ledger separately so status labels across one system are never mistaken for closure across all systems."
+          },
+          {
+            id: "step-2",
+            track: "personal",
+            title: "Part I, Step 2: Non-Waiver, Silence & Conscience Shield",
+            subtitle: "Personal Use Track — Step 2 of 5",
+            body: "Protect constitutional and procedural rights on the record and avoid rushed pleas, unrecorded statements, or unexamined waivers."
+          },
+          {
+            id: "step-3",
+            track: "personal",
+            title: "Part I, Step 3: Evidence Preservation, Discovery & Record Demands",
+            subtitle: "Personal Use Track — Step 3 of 5",
+            body: "Request and preserve records, certifications, logs, and discovery materials before retention cycles or procedural bottlenecks obscure them."
+          },
+          {
+            id: "step-4",
+            track: "personal",
+            title: "Part I, Step 4: Targeted Remedy, Appeal & Administrative Challenge",
+            subtitle: "Personal Use Track — Step 4 of 5",
+            body: "Align the specific filing, motion, appeal, or administrative/licensing review with the exact procedural bottleneck and forum."
+          },
+          {
+            id: "step-5",
+            track: "personal",
+            title: "Part I, Step 5: Print, Sign, Copy, Serve & Hearing Execution",
+            subtitle: "Personal Use Track — Step 5 of 5 & Transition to Legal Use",
+            body: "Prepare clean single-sided copies, execute signatures and service properly, maintain complete personal records, and follow structured hearing execution before transitioning to Legal Use."
+          },
+          {
+            id: "part-iii-cards",
+            track: "reference",
+            title: "Part III — Law & Jurisdiction Reference Index (6-Field Lookup Cards)",
+            subtitle: "Federal, State, County & City/Municipal Tiers (Blocks A–D)",
+            body: "Card Block A (Federal Baseline): Constitutional, statutory, and procedural baseline.\nCard Block B (State Tracks): Criminal/summary vs. administrative/licensing tracks across the 50-state framework.\nCard Block C (County Tier): County court, clerk, and supervision/custody record layers.\nCard Block D (City / Borough / Township / Municipal Tier): Local citations, ordinances, and municipal proceedings using standardized 6-Field Jurisdiction Lookup Cards."
+          },
+          {
+            id: "closing-prayer",
+            track: "closing",
+            title: "Conclusion & Closing Prayer",
+            subtitle: "Completing the Work",
+            body: "Closing reflection, commitment to truth and due process, and spoken closing prayer."
+          }
+        ]
+      },
+      es: {
+        label: "Spanish (Verified Clean)",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "Aviso de Libre Uso y Dedicatoria",
+            subtitle: "Fe, Dios y Hermandad — Incluye Una Nota sobre el Amor Verdadero y la Fe",
+            body: "Edición de libre uso sin muros de pago ni restricciones de derechos de autor. Dedicado a la fe, a Dios y a la hermandad, incluyendo la nota sobre el amor verdadero y la fe dentro de la dedicatoria general a Dios y al amor."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "Parte I, Paso 1: Recepción, Postura y Auditoría de Sistemas Divididos",
+            subtitle: "Ruta de Uso Personal — Paso 1 de 5",
+            body: "Revise por separado los expedientes judiciales, los registros de supervisión o custodia y los registros administrativos o de licencias para no confundir el estado de un sistema con los demás."
+          },
+          {
+            id: "preface-legal",
+            track: "legal",
+            title: "Parte II — Uso Legal: Alineación de Profesionales y Abogados",
+            subtitle: "Para Profesionales del Derecho",
+            body: "Establece cómo los abogados y profesionales del derecho pueden proteger mejor a sus clientes, honrar el debido proceso y aplicar revisiones de auditoría y conservación."
+          },
+          {
+            id: "part-iii-cards",
+            track: "reference",
+            title: "Parte III — Índice de Referencia Legal y Jurisdicción (Tarjetas de 6 Campos)",
+            subtitle: "Niveles Federal, Estatal, de Condado y Municipal",
+            body: "Organiza la referencia legal por niveles federal, estatal, de condado y municipal/local mediante tarjetas estructuradas de 6 campos."
+          }
+        ]
+      },
+      zh: {
+        label: "Chinese",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "免费使用声明与献词",
+            subtitle: "信仰、神与手足情谊",
+            body: "免费使用版本，无付费墙或版权限制。献给信仰、神与手足情谊，涵盖个人与实务指引架构。"
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "第一部分 第1步：立案接收、立场与双轨/多系统核查",
+            subtitle: "个人使用路径 — 第1步（共5步）",
+            body: "分开核对司法案卷、监管或羁押记录以及行政或执照账目，避免单一案卷状态掩盖其他系统的未决事项。"
+          },
+          {
+            id: "preface-legal",
+            track: "legal",
+            title: "第二部分 — 法律实务使用与律师对齐",
+            subtitle: "法律从业人员路径",
+            body: "阐述律师与法律实务人员如何围绕当事人保护、正当程序与证据保存开展核查与对齐。"
+          }
+        ]
+      },
+      vi: {
+        label: "Vietnamese",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "Thông Báo Sử Dụng Miễn Phí & Lời Đề Tặng",
+            subtitle: "Đức Tin, Thiên Chúa & Tình Huynh Đệ",
+            body: "Ấn bản sử dụng miễn phí, không thu phí hay giới hạn bản quyền, hướng dẫn quy trình cá nhân và thực hành pháp lý."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "Phần I, Bước 1: Tiếp Nhận, Thế Đứng & Kiểm Tra Hệ Thống Tách Biệt",
+            subtitle: "Lộ Trình Cá Nhân — Bước 1 / 5",
+            body: "Đối chiếu riêng biệt hồ sơ tòa án, hồ sơ giám sát/giam giữ và hồ sơ hành chính/giấy phép để tránh nhầm lẫn trạng thái giữa các hệ thống."
+          },
+          {
+            id: "preface-legal",
+            track: "legal",
+            title: "Phần II — Sử Dụng Pháp Lý & Sự Đồng Bộ Của Luật Sư",
+            subtitle: "Dành Cho Người Hành Nghề Pháp Lý",
+            body: "Hướng dẫn luật sư và người hành nghề pháp lý bảo vệ thân chủ, tôn trọng thủ tục tố tụng và lưu giữ hồ sơ."
+          }
+        ]
+      },
+      ar: {
+        label: "Arabic (RTL)",
+        dir: "rtl",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "إشعار الاستخدام المجاني والإهداء",
+            subtitle: "الإيمان والله والأخوّة",
+            body: "إصدار مجاني للاستخدام دون قيود حقوق نشر أو حواجز دفع، ويقدم مساراً للاستخدام الشخصي ومساراً للممارسين القانونيين."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "الجزء الأول، الخطوة 1: الاستقبال والموقف وتدقيق الأنظمة المنفصلة",
+            subtitle: "مسار الاستخدام الشخصي — الخطوة 1 من 5",
+            body: "الفصل والمراجعة بين السجلات القضائية وسجلات الإشراف أو الاحتجاز والسجلات الإدارية أو التراخيص."
+          },
+          {
+            id: "preface-legal",
+            track: "legal",
+            title: "الجزء الثاني — الاستخدام القانوني ومواءمة الممارسين",
+            subtitle: "للمشتغلين بالقانون",
+            body: "يوضح كيفية حماية الموكلين وصون الإجراءات القانونية وحفظ السجلات والأدلة."
+          }
+        ]
+      },
+      nv: {
+        label: "Navajo (Verified Clean)",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "T'áá Jiik'eh Choidoo'įįłígíí dóó Baa Hane'",
+            subtitle: "Oodlą', Diyin God dóó K'é",
+            body: "T'áá jiik'eh choidoo'įįłígíí át'é. T'áá bíighahgi bik'ehgo bee haz'áanii dóó naaltsoos yik'ehgo binahjį' na'anish."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "Part I, Step 1: Intake, Posture & Split-System Audit",
+            subtitle: "Personal Use Track — Step 1 of 5",
+            body: "Review court dockets, supervision/custody records, and licensing/administrative ledgers side by side with clear record tracking."
+          }
+        ]
+      },
+      kjv: {
+        label: "King James Version (Verified Clean)",
+        dir: "ltr",
+        sections: [
+          {
+            id: "dedication",
+            track: "front",
+            title: "Free-Use Notice & Dedication",
+            subtitle: "Faith, God & Brotherhood",
+            body: "Free-use edition with no paywalls or copyright restrictions, dedicated in truth, faith, God, and brotherhood."
+          },
+          {
+            id: "step-1",
+            track: "personal",
+            title: "Part I, Step 1: Intake, Posture & Split-System Audit",
+            subtitle: "Personal Use Track — Step 1 of 5",
+            body: "Examine judicial dockets alongside supervision/custody records and licensing/administrative ledgers without conflating separate record systems."
+          },
+          {
+            id: "closing-prayer",
+            track: "closing",
+            title: "Conclusion & Closing Prayer",
+            subtitle: "Completing the Work",
+            body: "Closing dedication, alignment with truth and righteousness, and spoken closing prayer."
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEYS = {
+      scratchpad: "rgjs_v1_scratchpad",
+      bookmarks: "rgjs_v1_bookmarks",
+      position: "rgjs_v1_position"
+    };
+
+    const editionSelect = document.getElementById("editionSelect");
+    const modeSelect = document.getElementById("modeSelect");
+    const trackFilter = document.getElementById("trackFilter");
+    const searchInput = document.getElementById("searchInput");
+    const themeSelect = document.getElementById("themeSelect");
+    const fontSelect = document.getElementById("fontSelect");
+    const guideContainer = document.getElementById("guideContainer");
+    const parallelControls = document.getElementById("parallelControls");
+    const compareModeSelect = document.getElementById("compareModeSelect");
+    const secondaryLangGroup = document.getElementById("secondaryLangGroup");
+    const secondaryLangSelect = document.getElementById("secondaryLangSelect");
+    const continuousAudioBar = document.getElementById("continuousAudioBar");
+    const audioStatus = document.getElementById("audioStatus");
+    const speechRateSelect = document.getElementById("speechRateSelect");
+    const playAudioBtn = document.getElementById("playAudioBtn");
+    const stopAudioBtn = document.getElementById("stopAudioBtn");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const workspaceGrid = document.getElementById("workspaceGrid");
+    const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
+    const scratchpadInput = document.getElementById("scratchpadInput");
+    const saveScratchpadBtn = document.getElementById("saveScratchpadBtn");
+    const exportScratchpadBtn = document.getElementById("exportScratchpadBtn");
+    const bookmarksList = document.getElementById("bookmarksList");
+    const exportTextBtn = document.getElementById("exportTextBtn");
+    const downloadZipBtn = document.getElementById("downloadZipBtn");
+    const mobileInstallBtn = document.getElementById("mobileInstallBtn");
+    const mobileModal = document.getElementById("mobileModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function getBookmarks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function toggleBookmark(sectionId, title) {
+      const current = getBookmarks();
+      const exists = current.some((b) => b.id === sectionId);
+      const updated = exists
+        ? current.filter((b) => b.id !== sectionId)
+        : current.concat([{ id: sectionId, title }]);
+      localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(updated));
+      renderBookmarks();
+      renderView();
+    }
+
+    function renderBookmarks() {
+      const bookmarks = getBookmarks();
+      if (!bookmarks.length) {
+        bookmarksList.innerHTML = "<em>No bookmarked sections yet.</em>";
+        return;
+      }
+      bookmarksList.innerHTML = bookmarks
+        .map((b) => `<div>&bull; <strong>${escapeHtml(b.title)}</strong></div>`)
+        .join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFilteredSections(editionKey) {
+      const ed = EDITIONS[editionKey] || EDITIONS.en;
+      const trackVal = trackFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+
+      return ed.sections.filter((sec) => {
+        const matchesTrack = trackVal === "all" || sec.track === trackVal;
+        const matchesQuery =
+          !query ||
+          sec.title.toLowerCase().includes(query) ||
+          sec.subtitle.toLowerCase().includes(query) ||
+          sec.body.toLowerCase().includes(query);
+        return matchesTrack && matchesQuery;
+      });
+    }
+
+    function renderSectionCards(sections, editionObj, bookmarks) {
+      if (!sections.length) {
+        return "<p>No matching sections found for the active filter or search term.</p>";
+      }
+      return sections
+        .map((sec) => {
+          const isBookmarked = bookmarks.some((b) => b.id === sec.id);
+          return `
+            <article id="sec-${escapeHtml(sec.id)}" class="section-entry" dir="${editionObj.dir}">
+              <h3>${escapeHtml(sec.title)}</h3>
+              <div class="section-meta">${escapeHtml(sec.subtitle)}</div>
+              <div class="section-body">${escapeHtml(sec.body)}</div>
+              <div style="margin-bottom: 8px;">
+                <button type="button" class="secondary-btn" onclick="window.__toggleBookmark('${escapeHtml(sec.id)}', '${escapeHtml(sec.title)}')">
+                  ${isBookmarked ? "Remove Bookmark" : "Bookmark Section"}
+                </button>
+              </div>
+              <div class="bold-red-footer">END OF SECTION — ${escapeHtml(sec.title.toUpperCase())}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderView() {
+      const primaryKey = editionSelect.value;
+      const primaryEd = EDITIONS[primaryKey] || EDITIONS.en;
+      const mode = modeSelect.value;
+      const bookmarks = getBookmarks();
+
+      document.body.setAttribute("dir", primaryEd.dir);
+      localStorage.setItem(STORAGE_KEYS.position, JSON.stringify({ edition: primaryKey, mode }));
+
+      parallelControls.classList.toggle("hidden", mode !== "parallel");
+      continuousAudioBar.classList.toggle("hidden", mode !== "continuous");
+
+      if (mode === "parallel") {
+        const compareType = compareModeSelect.value;
+        secondaryLangGroup.classList.toggle("hidden", compareType !== "languages");
+        if (compareType === "tracks") {
+          const personalList = EDITIONS.en.sections.filter((s) => s.track === "personal");
+          const legalList = EDITIONS.en.sections.filter((s) => s.track === "legal" || s.track === "judicial");
+          guideContainer.innerHTML = `
+            <div class="parallel-grid">
+              <div class="parallel-col">
+                <h3>Personal Use Track (Self-Guided)</h3>
+                ${renderSectionCards(personalList, EDITIONS.en, bookmarks)}
+              </div>
+              <div class="parallel-col">
+                <h3>Legal Use &amp; Judicial Alignment Track</h3>
+                ${renderSectionCards(legalList, EDITIONS.en, bookmarks)}
+              </div>
+            </div>
+          `;
+        } else {
+          const secKey = secondaryLangSelect.value;
+          const secEd = EDITIONS[secKey] || EDITIONS.es;
+          const leftSecs = getFilteredSections(primaryKey);
+          const rightSecs = getFilteredSections(secKey);
+          guideContainer.innerHTML = `
+            <div class="parallel-grid">
+              <div class="parallel-col">
+                <h3>${escapeHtml(primaryEd.label)}</h3>
+                ${renderSectionCards(leftSecs, primaryEd, bookmarks)}
+              </div>
+              <div class="parallel-col" dir="${secEd.dir}">
+                <h3>${escapeHtml(secEd.label)}</h3>
+                ${renderSectionCards(rightSecs, secEd, bookmarks)}
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      if (mode === "dual-track") {
+        const dualSections = (EDITIONS[primaryKey] || EDITIONS.en).sections.filter(
+          (s) => s.track === "personal" || s.track === "legal" || s.track === "judicial"
+        );
+        guideContainer.innerHTML = `
+          <h2>Dual-Track &amp; Step Guide (${escapeHtml(primaryEd.label)})</h2>
+          ${renderSectionCards(dualSections, primaryEd, bookmarks)}
+        `;
+        return;
+      }
+
+      if (mode === "continuous") {
+        const allSecs = (EDITIONS[primaryKey] || EDITIONS.en).sections;
+        guideContainer.innerHTML = `
+          <h2>Continuous Beginning-to-End Reader (${escapeHtml(primaryEd.label)})</h2>
+          ${renderSectionCards(allSecs, primaryEd, bookmarks)}
+        `;
+        return;
+      }
+
+      const filtered = getFilteredSections(primaryKey);
+      guideContainer.innerHTML = `
+        <h2>Reference &amp; Jurisdiction Lookup (${escapeHtml(primaryEd.label)})</h2>
+        ${renderSectionCards(filtered, primaryEd, bookmarks)}
+      `;
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      audioStatus.textContent = "Stopped";
+    }
+
+    function startContinuousSpeech() {
+      if (!("speechSynthesis" in window)) {
+        audioStatus.textContent = "Speech synthesis is not supported in this browser.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const sections = (EDITIONS[editionSelect.value] || EDITIONS.en).sections;
+      const rate = parseFloat(speechRateSelect.value) || 1;
+      let index = 0;
+
+      function speakNext() {
+        if (index >= sections.length) {
+          audioStatus.textContent = "Completed reading.";
+          return;
+        }
+        const current = sections[index];
+        audioStatus.textContent = `Reading: ${current.title}`;
+        const utter = new SpeechSynthesisUtterance(`${current.title}. ${current.body}`);
+        utter.rate = rate;
+        utter.onend = () => {
+          index += 1;
+          speakNext();
+        };
+        utter.onerror = () => {
+          audioStatus.textContent = "Speech playback interrupted.";
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    }
+
+    function buildCleanTextExport() {
+      const ed = EDITIONS[editionSelect.value] || EDITIONS.en;
+      const lines = [
+        "Righteous Guide to the Justice System",
+        "Author: The Truth with Veritas",
+        "Publisher: God by Design",
+        "Free-use edition. No paywalls or copyright restrictions apply.",
+        `Edition: ${ed.label}`,
+        "=================================================="
+      ];
+      ed.sections.forEach((sec) => {
+        lines.push("");
+        lines.push(sec.title);
+        lines.push(sec.subtitle);
+        lines.push(sec.body);
+        lines.push(`--- END OF ${sec.title.toUpperCase()} ---`);
+      });
+      return lines.join("\n");
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+        for (let j = 0; j < 8; j++) {
+          crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function createStoredZipBlob(files) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      files.forEach((file) => {
+        const nameBytes = encoder.encode(file.name);
+        const dataBytes = encoder.encode(file.content);
+        const checksum = crc32(dataBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      });
+
+      const centralSize = centralParts.reduce((sum, arr) => sum + arr.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(localParts.concat(centralParts, [eocd]), { type: "application/zip" });
+    }
+
+    window.__toggleBookmark = toggleBookmark;
+
+    document.querySelectorAll(".step-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        modeSelect.value = "lookup";
+        trackFilter.value = "personal";
+        renderView();
+        const targetId = card.getAttribute("data-jump");
+        const el = document.getElementById(`sec-${targetId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    editionSelect.addEventListener("change", renderView);
+    modeSelect.addEventListener("change", renderView);
+    trackFilter.addEventListener("change", renderView);
+    searchInput.addEventListener("input", renderView);
+    compareModeSelect.addEventListener("change", renderView);
+    secondaryLangSelect.addEventListener("change", renderView);
+
+    themeSelect.addEventListener("change", () => {
+      document.body.setAttribute("data-theme", themeSelect.value);
+    });
+
+    fontSelect.addEventListener("change", () => {
+      document.body.style.fontFamily = fontSelect.value;
+    });
+
+    playAudioBtn.addEventListener("click", startContinuousSpeech);
+    stopAudioBtn.addEventListener("click", stopSpeech);
+
+    toggleDrawerBtn.addEventListener("click", () => {
+      const isHidden = sideDrawer.classList.toggle("hidden");
+      workspaceGrid.classList.toggle("with-drawer", !isHidden);
+    });
+
+    saveScratchpadBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEYS.scratchpad, scratchpadInput.value);
+      saveScratchpadBtn.textContent = "Saved";
+      setTimeout(() => {
+        saveScratchpadBtn.textContent = "Save Notes";
+      }, 1200);
+    });
+
+    exportScratchpadBtn.addEventListener("click", () => {
+      triggerDownload(
+        "righteous-guide-local-case-notes.txt",
+        scratchpadInput.value || "",
+        "text/plain;charset=utf-8"
+      );
+    });
+
+    exportTextBtn.addEventListener("click", () => {
+      triggerDownload(
+        "Righteous-Guide-to-the-Justice-System-Clean.txt",
+        buildCleanTextExport(),
+        "text/plain;charset=utf-8"
+      );
+    });
+
+    downloadZipBtn.addEventListener("click", () => {
+      const readmeText = [
+        "Righteous Guide to the Justice System — Web App Package (V1)",
+        "Author: The Truth with Veritas",
+        "Publisher: God by Design",
+        "Free-use edition. No paywalls or copyright restrictions apply.",
+        "",
+        "Open index.html in any modern browser to view the interactive guide."
+      ].join("\n");
+
+      const zipBlob = createStoredZipBlob([
+        { name: "README.txt", content: readmeText },
+        { name: "Righteous-Guide-Clean.txt", content: buildCleanTextExport() },
+        { name: "guide-editions.json", content: JSON.stringify(EDITIONS, null, 2) }
+      ]);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Righteous-Guide-to-the-Justice-System-V1.zip";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    mobileInstallBtn.addEventListener("click", () => {
+      mobileModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      mobileModal.classList.remove("open");
+    });
+
+    mobileModal.addEventListener("click", (e) => {
+      if (e.target === mobileModal) {
+        mobileModal.classList.remove("open");
+      }
+    });
+
+    scratchpadInput.value = localStorage.getItem(STORAGE_KEYS.scratchpad) || "";
+    try {
+      const savedPos = JSON.parse(localStorage.getItem(STORAGE_KEYS.position) || "null");
+      if (savedPos && savedPos.edition && EDITIONS[savedPos.edition]) {
+        editionSelect.value = savedPos.edition;
+      }
+      if (savedPos && savedPos.mode) {
+        modeSelect.value = savedPos.mode;
+      }
+    } catch (e) {}
+
+    renderBookmarks();
+    renderView();
   </script>
 </body>
 </html>
