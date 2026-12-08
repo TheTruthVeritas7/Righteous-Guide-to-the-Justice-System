@@ -1,0 +1,51 @@
+{
+  "code": "nv",
+  "name": "Diné Bizaad (Navajo Edition)",
+  "dir": "ltr",
+  "author": "The Truth with Veritas",
+  "publisher": "God by Design",
+  "sections": [
+    {
+      "id": "title-notice",
+      "title": "Righteous Guide to the Justice System (Doo Hódónínígíí Baa Hane’)",
+      "subtitle": "Ajaah Doo Bee Haz’ą́anii",
+      "category": "intro",
+      "content": "Righteous Guide to the Justice System\nAuteur / Áłah nidaʼnishígíí: The Truth with Veritas\nNaaltsoos Ą́łah nidaʼnishígíí: God by Design\nAhoodzaad: December 5, 2026\nBaa Hane’ Áłah nidaʼnishígíí: Bizaad doo bee ak’e’elchínígíí doo bąąh ádahalyáago át’é."
+    },
+    {
+      "id": "dedication",
+      "title": "Dah Náásdlı́ı́h Doo Diyin God",
+      "subtitle": "Diyin God Doo Shidine’é",
+      "category": "intro",
+      "content": "Diyin God bideel bee hódleéhígíí bich’į’ hahoodzáago éí bíla’ashdla’ii dóó doo bąąh ádaat’éehrii bich’į’ nahółtą’.\n\nHa’at’ííshą’ bíla’ashdla’ii bił bééhózin, Diyin God baa dahane’."
+    },
+    {
+      "id": "preface",
+      "title": "Baa Hane’ Áłah Nidaʼnishígíí — Dine’é Doo Naaltsoos Naat’áanii",
+      "subtitle": "Dine’é Doo Naat’áanii Baa Hane’",
+      "category": "intro",
+      "content": "Dine’é baa hane’ígíí éí bee ak’e’elchínígíí dóó bizaad bee ádaalyaago áko nihił bééhózin doo.\n\nNaaltsoos naat’áanii bee ak’e’elchínígíí dóó bee áhodooníłígíí baa hane’."
+    },
+    {
+      "id": "table-of-contents",
+      "title": "Naaltsoos Biyi’ Ólta’",
+      "subtitle": "Azhniizhígíí Doo Naaltsoos Bił Hojílne’ígíí",
+      "category": "intro",
+      "content": "1. Dah Náásdlı́ı́h — God dóó Shidine’é\n2. Baa Hane’ Áłah Nidaʼnishígíí\n3. Part I — Dine’é Bił Hojílne’ígíí (Steps 1-5)\n4. Part II — Naaltsoos Naat’áanii Bił Hojílne’ígíí\n5. Part III — Bee Haz’ą́anii Doo Nidaʼnishígíí Index\n6. Part IV — Appendices\n7. Conclusion — God Biyi’ Hódílzin Doo Siyííł"
+    },
+    {
+      "id": "part1-overview",
+      "title": "Part I — Dine’é Bił Hojílne’ígíí",
+      "subtitle": "Dine’é Bee Ak’e’elchínígíí",
+      "category": "part1",
+      "content": "Dine’é éí bił hózhǫ́ǫgo biniyé naaltsoos ádaalyaago áko naat’áanii bił haz’ą́ągi bik’is doo."
+    },
+    {
+      "id": "conclusion-prayer",
+      "title": "Conclusion Doo Siyííł Bee Yáłti’",
+      "subtitle": "God Biyi’ Hódílzin Amen Amen Amen",
+      "category": "conclusion",
+      "content": "Diyin God, nihił hólǫ́ǫgo nihił bééhózin... Amen. Amen. Amen."
+    }
+  ]
+}

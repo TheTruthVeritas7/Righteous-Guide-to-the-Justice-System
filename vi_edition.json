@@ -1,0 +1,114 @@
+{
+  "code": "vi",
+  "name": "Tiếng Việt (Vietnamese Edition)",
+  "dir": "ltr",
+  "author": "The Truth with Veritas",
+  "publisher": "God by Design",
+  "sections": [
+    {
+      "id": "title-notice",
+      "title": "Righteous Guide to the Justice System (Cẩm Nang Công Chính Cho Hệ Thống Tư Pháp)",
+      "subtitle": "Thông Báo Xuất Bản & Quyền Sử Dụng",
+      "category": "intro",
+      "content": "Righteous Guide to the Justice System\nTác giả: The Truth with Veritas\nNhà xuất bản: God by Design\nNgày xuất bản / tạo lập: 5 tháng 12 năm 2026\nPhiên bản: Phiên bản xuất bản kỹ thuật số miễn phí toàn diện\nThông báo quyền lợi: Phiên bản sử dụng miễn phí. Không áp dụng tường phí hay hạn chế bản quyền—mọi người có thể tự do đọc, tải xuống, lưu trữ, chia sẻ và sử dụng cuốn sách này hoàn toàn miễn phí."
+    },
+    {
+      "id": "dedication",
+      "title": "Lời Đề Tặng & Niềm Tin",
+      "subtitle": "Đức Tin, Thiên Chúa & Tình Anh Em",
+      "category": "intro",
+      "content": "Sự thật hòa hợp với Thiên Chúa và thánh ý Ngài đã tạo ra cuốn sách này cho những người vô tội và công chính tự bảo vệ mình."
+    },
+    {
+      "id": "preface",
+      "title": "Lời Nói Đầu — Định Hướng Kép & Sự Hòa Hợp Tư Pháp",
+      "subtitle": "Dành Cho Cá Nhân, Giới Luật Sư & Thẩm Phán",
+      "category": "intro",
+      "content": "Dành cho cá nhân (Mục đích sử dụng cá nhân)\nCẩm nang này được viết bằng ngôn ngữ rõ ràng, đời thường để bạn có thể tự mình điều hướng hệ thống pháp lý mà không cần luật sư."
+    },
+    {
+      "id": "table-of-contents",
+      "title": "Mục Lục",
+      "subtitle": "Bản Đóm Toàn Bộ Phần, Bước & Tài Liệu Tham Khảo",
+      "category": "intro",
+      "content": "1. Lời Đề Tặng\n2. Lời Nói Đầu\n3. Phần I — Sử Dụng Cá Nhân (Các Bước 1-5)\n4. Phần II — Sử Dụng Pháp Lý: Luật Sư & Cố Vấn\n5. Phần III — Chỉ Mục Tham Khảo Luật & Thẩm Quyền\n6. Phần IV — Phụ Lục & Tài Liệu\n7. Kết Luận & Lời Nguyện Kết Thúc"
+    },
+    {
+      "id": "part1-overview",
+      "title": "Phần I — Sử Dụng Cá Nhân: Quy Trình Tự Hướng Dẫn Cho Cá Nhân",
+      "subtitle": "Tổng Quan Quy Trình Cá Nhân",
+      "category": "part1",
+      "content": "Phần này được xây dựng để bạn có thể tự giải quyết vụ án của mình từ đầu đến cuối mà không cần luật sư."
+    },
+    {
+      "id": "step-1",
+      "title": "Bước 1 — Tiếp Nhận, Tư Thế & Kiểm Toán Hệ Thống Phân Tách",
+      "subtitle": "Bước 1",
+      "category": "part1",
+      "content": "* Liệt kê mọi số hồ sơ, cấp tòa án, tội danh và thời hạn nộp đơn qua ba hệ thống."
+    },
+    {
+      "id": "step-2",
+      "title": "Bước 2 — Không Từ Bỏ, Giữ Im Lặng & Khiên Lương Tâm",
+      "subtitle": "Bước 2",
+      "category": "part1",
+      "content": "* Bảo vệ quyền hiến định và theo luật định trên hồ sơ trước khi đưa ra bất kỳ lời nhận tội hay từ bỏ nào."
+    },
+    {
+      "id": "step-3",
+      "title": "Bước 3 — Bảo Tồn Chứng Cứ, Khám Phá & Yêu Cầu Hồ Sơ",
+      "subtitle": "Bước 3",
+      "category": "part1",
+      "content": "* Gửi yêu cầu bằng văn bản sớm để bảo tồn video, ghi âm, nhật ký điều phối và hồ sơ tại trại giam."
+    },
+    {
+      "id": "step-4",
+      "title": "Bước 4 — Biện Pháp Khắc Phục Mục Tiêu, Kháng Cáo & Thách Thức Hành Chính",
+      "subtitle": "Bước 4",
+      "category": "part1",
+      "content": "* Khớp đơn khiếu nại hoặc yêu cầu của bạn với nút thắt chính xác mà bạn đang gặp phải."
+    },
+    {
+      "id": "step-5",
+      "title": "Bước 5 — In Ấn, Ký Tên, Sao Chép, Tống Đạt & Thực Thi Phiên Tòa",
+      "subtitle": "Bước 5",
+      "category": "part1",
+      "content": "* In một mặt trên giấy tiêu chuẩn 8½\" × 11\", ký tên và ghi ngày tháng bằng mực cho mọi tài liệu."
+    },
+    {
+      "id": "transition-divider",
+      "title": "Vách Ngăn — Chuyển Sang Sử Dụng Pháp Lý",
+      "subtitle": "Chuyển Sang Theo Hướng Luật Sư",
+      "category": "part1",
+      "content": "Quy trình tự hướng dẫn cho cá nhân kết thúc ở trên. Phần II tiếp theo dành cho luật sư và chuyên gia pháp lý."
+    },
+    {
+      "id": "part2-legal-use",
+      "title": "Phần II — Sử Dụng Pháp Lý: Định Hướng Luật Sư & Người Bào Chữa",
+      "subtitle": "Tiêu Chuẩn Hành Nghề Luật Sư",
+      "category": "part2",
+      "content": "Phần này dành cho luật sư chọn sử dụng cuốn sách này để định hình lại cách họ tham gia hệ thống pháp lý."
+    },
+    {
+      "id": "part3-reference-index",
+      "title": "Phần III — Chỉ Mục Tham Khảo Luật & Thẩm Quyền",
+      "subtitle": "Cơ Sở Liên Bang, Tiểu Bang, Quận & Thành Phố",
+      "category": "part3",
+      "content": "Sử dụng chỉ mục này trong khi theo dõi Phần I hoặc Phần II để tra cứu thẩm quyền, người giữ kho lưu trữ và quy tắc điều hành."
+    },
+    {
+      "id": "part4-appendices",
+      "title": "Phần IV — Phụ Lục & Tài Liệu Tham Khảo",
+      "subtitle": "Giao Thức Chung & Khối Dân Số",
+      "category": "appendices",
+      "content": "* Phụ lục A, B, C tổng hợp giao thức chung, khối dân số thẩm quyền và ghi chú phương pháp."
+    },
+    {
+      "id": "conclusion-prayer",
+      "title": "Kết Luận & Lời Nguyện Kết Thúc",
+      "subtitle": "Hoàn Thành Công Việc, Ân Sủng Chúa & Ba Lời Amen",
+      "category": "conclusion",
+      "content": "Cuốn sách này được tạo ra bởi The Truth—một cá nhân làm việc để hoàn thành ý muốn của Chúa.\n\nLời Nguyện Kết Thúc (Nói To)\nLạy Chúa, tạ ơn Chúa vì sự vinh hiển, lòng thương xót và ân sủng bao trùm của Ngài... Amen. Amen. Amen."
+    }
+  ]
+}

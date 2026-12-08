@@ -1,0 +1,72 @@
+{
+  "code": "kjv",
+  "name": "King James Version Edition (KJV Reference Style)",
+  "dir": "ltr",
+  "author": "The Truth with Veritas",
+  "publisher": "God by Design",
+  "sections": [
+    {
+      "id": "title-notice",
+      "title": "Righteous Guide to the Justice System (King James Version Style Edition)",
+      "subtitle": "Wherewithal Shall a Man Cleanse His Way? By Taking Heed Thereto According to Thy Word.",
+      "category": "intro",
+      "content": "Righteous Guide to the Justice System\nAuthor: The Truth with Veritas\nPublisher: God by Design\nPublication Date: December 5, 2026\nEdition: King James Version Scripture-Aligned Edition\nNotice: Freely ye have received, freely give. No copyright restrictions or paywalls apply."
+    },
+    {
+      "id": "dedication",
+      "title": "Dedication — Truth, Righteousness & Divine Wisdom",
+      "subtitle": "Proverbs & Righteous Judgment",
+      "category": "intro",
+      "content": "The truth in alignment with God and His will created this book for the innocent and the righteous to defend themselves.\n\n\"Open thy mouth for the dumb in the cause of all such as are appointed to destruction. Open thy mouth, judge righteously, and plead the cause of the poor and needy.\" — Proverbs 31:8-9."
+    },
+    {
+      "id": "preface",
+      "title": "Preface — Of Justice, Mercy and Truth",
+      "subtitle": "For Individuals and Counsel in Righteousness",
+      "category": "intro",
+      "content": "Let justice run down as waters, and righteousness as a mighty stream. (Amos 5:24).\n\nThis guide is prepared to establish truth and due process before earthly tribunals, ensuring that no man's cause is perverted through lack of knowledge or unrecorded waivers."
+    },
+    {
+      "id": "table-of-contents",
+      "title": "Index of Chapters",
+      "subtitle": "KJV Aligned Structure",
+      "category": "intro",
+      "content": "1. Dedication & Divine Wisdom\n2. Preface of Righteous Judgment\n3. Part I — The Personal Path of Defense (Steps 1-5)\n4. Part II — Counsel in Truth and Rectitude\n5. Part III — Statutes, Laws and Jurisdictions\n6. Part IV — Verification and Appendices\n7. Conclusion and the Three Amens"
+    },
+    {
+      "id": "part1-overview",
+      "title": "Part I — Personal Defense & Righteous Posture",
+      "subtitle": "Walking Uprightly Before Magistrates",
+      "category": "part1",
+      "content": "Commit thy way unto the Lord; trust also in him; and he shall bring it to pass. (Psalm 37:5).\n\nStep 1: Intake, Posture & Split-System Audit\nStep 2: Non-Waiver, Silence & Conscience Shield\nStep 3: Evidence Preservation, Discovery & Record Demands\nStep 4: Targeted Remedy, Appeal & Administrative Challenge\nStep 5: Print, Sign, Copy, Serve & Hearing Execution"
+    },
+    {
+      "id": "part2-legal-use",
+      "title": "Part II — Counsel & Practitioner Alignment",
+      "subtitle": "The Standard of Truth in Representation",
+      "category": "part2",
+      "content": "He hath shewed thee, O man, what is good; and what doth the Lord require of thee, but to do justly, and to love mercy, and to walk humbly with thy God? (Micah 6:8)."
+    },
+    {
+      "id": "part3-reference-index",
+      "title": "Part III — Law & Jurisdiction Reference Index",
+      "subtitle": "From Federal Baseline to Local Municipalities",
+      "category": "part3",
+      "content": "Render therefore unto Caesar the things which are Caesar's; and unto God the things that are God's. (Matthew 22:21)."
+    },
+    {
+      "id": "part4-appendices",
+      "title": "Part IV — Appendices & Cross-Examination Verification",
+      "subtitle": "Proving All Things Fast",
+      "category": "appendices",
+      "content": "Prove all things; hold fast that which is good. (1 Thessalonians 5:21)."
+    },
+    {
+      "id": "conclusion-prayer",
+      "title": "Conclusion & Closing Prayer",
+      "subtitle": "The Three Amens of Divine Will",
+      "category": "conclusion",
+      "content": "Lord, thank You for Your all-encompassing glory, mercy, and grace, and for bringing clarity where it was needed... Amen. Amen. Amen."
+    }
+  ]
+}

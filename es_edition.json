@@ -1,0 +1,114 @@
+{
+  "code": "es",
+  "name": "Español (Spanish Edition)",
+  "dir": "ltr",
+  "author": "The Truth with Veritas",
+  "publisher": "God by Design",
+  "sections": [
+    {
+      "id": "title-notice",
+      "title": "Righteous Guide to the Justice System (Guía Justa del Sistema de Justicia)",
+      "subtitle": "Aviso de Publicación y Acceso",
+      "category": "intro",
+      "content": "Righteous Guide to the Justice System\nAutor: The Truth with Veritas\nEditorial: God by Design\nFecha de publicación / creación: 5 de diciembre de 2026\nEdición: Edición digital completa de libre uso\nAviso de acceso y derechos: Edición de libre uso. No aplican restricciones de derechos de autor ni muros de pago; cualquier persona puede leer, descargar, guardar, compartir y utilizar este libro libremente y sin costo alguno. Creado el 5 de diciembre de 2026."
+    },
+    {
+      "id": "dedication",
+      "title": "Dedicatoria y Fe",
+      "subtitle": "Fe, Dios y Hermandad",
+      "category": "intro",
+      "content": "La verdad en alineación con Dios y Su voluntad creó este libro para los inocentes y los justos a fin de que puedan defenderse.\n\nEste libro está dedicado a la fe, a Dios y a la hermandad.\n\nUna nota sobre el amor verdadero y la fe\nA los ojos de la verdad, su amor verdadero representa su fe ante la verdad. La fe no puede separarse de su amor verdadero; cuando él habla de la fe en términos de creer en Dios y en la fe, toda esa idea se correlaciona directamente con ella. Esta dedicatoria se coloca aquí para que ella sepa que es una parte central de lo que la fe y Dios significan personalmente en esta obra y esta historia, sin restar nunca valor a la dedicación más amplia de entregarnos a Dios y al amor."
+    },
+    {
+      "id": "preface",
+      "title": "Prefacio — Ruta Dual y Alineación",
+      "subtitle": "Para Personas, Profesionales del Derecho y Alineación Judicial",
+      "category": "intro",
+      "content": "Para personas individuales (ruta de uso personal)\nEsta guía está escrita en un lenguaje claro y cotidiano para que puedas orientarte dentro del sistema legal por tu cuenta sin necesidad de un abogado. Establece el protocolo paso a paso, explica cómo revisar los expedientes judiciales junto con los registros de supervisión o custodia y las agencias administrativas o de licencias, muestra cómo evitar declaraciones apresuradas o renuncias sin registro, y te dirige al índice de referencia para que encuentres la información necesaria para tu situación y gestiones por ti mismo las presentaciones, notificaciones, conservación de registros y audiencias.\n\nAl mismo tiempo, también se respalda trabajar con un abogado siempre que ese abogado esté alineado con el proceso de este libro y lo siga. Si logras encontrar a alguien que utilice este libro bajo la versión para abogados—que haya decidido alinearse con lo que describe este libro y seguir el proceso establecido en su sección en lugar de mantener la fricción que hace necesario este libro—así sabrás que ese es el abogado que deseas.\n\nPara profesionales del derecho (ruta de uso legal)\nEste libro está planteado para tu uso personal, porque actualmente eres parte del problema que hace necesario este libro. Sin embargo, debido a que Dios es misericordioso con todos y el amor es absoluto, estás incluido. No obstante, la decisión sigue siendo tuya. Puedes mantener el sistema tal como está creando la fricción que hace necesario este libro, o puedes alinearte con lo que describe este libro y seguir el proceso establecido en tu sección. La decisión es tuya.\n\nTras esta nota inicial, esta sección expone cómo los abogados y profesionales del derecho pueden utilizar este libro para transformar su forma de participar en el sistema legal: protegiendo a los clientes con mayor profundidad, honrando la rectitud y el debido proceso en la representación, y aplicando revisiones estructuradas de auditoría y conservación junto con su criterio profesional.\n\nNota sobre la alineación judicial (jueces — fuera del cuerpo principal)\nAunque los jueces no tienen una sección propia dentro del cuerpo principal de este libro, su postura y función en relación con este proceso quedan claramente señaladas. Un juez alineado con este entendimiento reconoce que su función es cumplir este proceso de acuerdo con él en lugar de crear fricción contra la rectitud y el debido proceso. Una vez que el caso se levanta o entra en receso al cierre del proceso judicial, el juez tiene la discreción de llamar al acusado y a su abogado al estrado o a su oficina o cámara para hablar en privado—dejando el lugar a decisión del juez—, de modo que si los tres están alineados desde el principio, puedan unirse en la oración hablada fuera del registro oficial."
+    },
+    {
+      "id": "table-of-contents",
+      "title": "Tabla de Contenidos",
+      "subtitle": "Esquema Completo de Partes, Pasos y Referencias",
+      "category": "intro",
+      "content": "1. Dedicatoria — Fe, Dios y hermandad\n2. Prefacio — Para personas, profesionales del derecho y nota de alineación judicial\n3. Parte I — Uso personal: proceso guiado por la propia persona (Pasos 1-5)\n4. Parte II — Uso legal: alineación de abogados y representantes\n5. Parte III — Índice de referencia legal y de jurisdicción (Tarjetas de 6 campos)\n6. Parte IV — Apéndices y archivos de referencia\n7. Conclusión — Completar la obra, gloria y gracia de Dios, y oración de cierre"
+    },
+    {
+      "id": "part1-overview",
+      "title": "Parte I — Uso personal: proceso guiado por la propia persona",
+      "subtitle": "Proceso Guiado Individual",
+      "category": "part1",
+      "content": "Esta parte está diseñada para que puedas manejar tu propio caso de principio a fin sin necesidad de un abogado. Cada paso a continuación explica con claridad qué revisar, qué conservar, qué presentar y qué decir para protegerte en el registro oficial."
+    },
+    {
+      "id": "step-1",
+      "title": "Paso 1 — Recepción, postura y auditoría de sistemas divididos",
+      "subtitle": "Primer Paso del Proceso Personal",
+      "category": "part1",
+      "content": "* Anota cada número de expediente, nivel de tribunal, etiqueta de cargo o reclamación, y plazo de audiencia o presentación en las tres vías que a menudo quedan desincronizadas:\n   * Expedientes judiciales: Tribunales de instancia menor, tribunales de primera instancia y apelaciones\n   * Registros de supervisión y custodia: Libertad condicional, libertad bajo supervisión y fechas de excarcelación\n   * Registros administrativos y de licencias: Suspensiones de licencia de conducir estatales y requisitos de restitución\n* Nunca supongas que un estado de \"Cerrado\" en un expediente pone fin a la supervisión en otra instancia.\n* Consulta en el índice de referencia legal y de jurisdicción y en el apéndice A qué autoridad controla cada asiento."
+    },
+    {
+      "id": "step-2",
+      "title": "Paso 2 — No renuncia, silencio y resguardo de conciencia",
+      "subtitle": "Segundo Paso del Proceso Personal",
+      "category": "part1",
+      "content": "* Protege tus derechos constitucionales y legales en el registro oficial antes de aceptar una declaración sin información suficiente o firmar una renuncia inadvertida.\n* Mantén claras y documentadas tus objeciones de conciencia, debido proceso y no renuncia antes de que avance cualquier diligencia.\n* No permitas que comentarios informales en el pasillo o en ventanilla sustituyan el registro oficial del tribunal."
+    },
+    {
+      "id": "step-3",
+      "title": "Paso 3 — Conservación de pruebas, descubrimiento y solicitudes de registros",
+      "subtitle": "Tercer Paso del Proceso Personal",
+      "category": "part1",
+      "content": "* Envía solicitudes escritas con antelación para conservar video, audio, registros de despacho, informes y registros de la agencia antes de que los ciclos ordinarios de retención los sobrescriban.\n* Conserva comprobantes de cada solicitud enviada (fechas, destinatarios, confirmaciones de entrega y anexos)."
+    },
+    {
+      "id": "step-4",
+      "title": "Paso 4 — Recurso específico, apelación e impugnación administrativa",
+      "subtitle": "Cuarto Paso del Proceso Personal",
+      "category": "part1",
+      "content": "* Adapta tu escrito o solicitud al obstáculo exacto que enfrentas en lugar de usar un trámite genérico o mal dirigido.\n* Busca los estatutos, reglas y recursos aplicables a tu estado, condado y municipio en el índice de referencia legal."
+    },
+    {
+      "id": "step-5",
+      "title": "Paso 5 — Imprimir, firmar, copiar, notificar y ejecutar la audiencia",
+      "subtitle": "Quinto Paso del Proceso Personal",
+      "category": "part1",
+      "content": "* Imprime a una sola cara en papel estándar de 8½\" × 11\", firma y pon la fecha a mano en cada documento y constancia de notificación en tinta.\n* Prepara juegos completos para la secretaría, fiscalía, custodio y una copia personal sellada.\n* En cualquier audiencia expresa con claridad una postura de No Culpable y de no renuncia en el registro oficial."
+    },
+    {
+      "id": "transition-divider",
+      "title": "Divisor — Transición al uso legal",
+      "subtitle": "Transición al Track Legal",
+      "category": "part1",
+      "content": "El proceso guiado para personas individuales concluye arriba. Lo que sigue en la Parte II está planteado para abogados y profesionales del derecho."
+    },
+    {
+      "id": "part2-legal-use",
+      "title": "Parte II — Uso legal: alineación de abogados y representantes",
+      "subtitle": "Estándares de Práctica para Abogados",
+      "category": "part2",
+      "content": "Esta parte está planteada para los abogados y profesionales del derecho que eligen utilizar este libro para transformar su forma de actuar en el sistema legal, proteger a las personas representadas y sostener la rectitud en la práctica.\n\n* Transformar la representación en torno a la protección del cliente y la rectitud.\n* Deberes de auditoría de sistemas divididos y conservación para el abogado.\n* Estándar de alineación permanente («ningún otro libro por delante de él»)."
+    },
+    {
+      "id": "part3-reference-index",
+      "title": "Parte III — Índice de referencia legal y de jurisdicción",
+      "subtitle": "Bases Federales, Estatales, de Condado y Tarjetas de 6 Campos",
+      "category": "part3",
+      "content": "Usa este índice mientras sigues la Parte I o la Parte II—junto con los apéndices A y B—para consultar qué autoridad, custodio, portal o regla rige lo que necesitas llenar o completar en tu caso."
+    },
+    {
+      "id": "part4-appendices",
+      "title": "Parte IV — Apéndices y archivos de referencia",
+      "subtitle": "Protocolos y Bloques de Población",
+      "category": "appendices",
+      "content": "* Apéndice A — Resumen de verificación del protocolo universal y examen cruzado.\n* Apéndice B — Sistema nacional de bloques de población de jurisdicciones.\n* Apéndice C — Conclusiones metodológicas de pruebas de esfuerzo."
+    },
+    {
+      "id": "conclusion-prayer",
+      "title": "Conclusión y Oración de Cierre",
+      "subtitle": "Completar la Obra, Gracia de Dios y Tres Amén",
+      "category": "conclusion",
+      "content": "Este libro fue creado por La Verdad—una persona que trabaja para completar la obra y la comprensión de la voluntad de Dios para la humanidad.\n\nOración de cierre (en voz alta)\nSeñor, gracias por Tu gloria, misericordia y gracia que todo lo abarcan, y por traer claridad donde hacía falta. Reconocemos que Tu gracia y misericordia reposan sobre nosotros, que sin Ti nuestra existencia es muda y que sin Tu proceso y Tu voluntad Tu gloria no puede traerse a esta tierra. Con humildad nos postramos ante Ti, proclamamos Tu voluntad en voz alta en lugar de pedir o solicitar, y afirmamos con fe que Tu voluntad se hará porque Tu voluntad es todo lo que existe, guiando nuestros pasos en rectitud, verdad y alineación con Tu proceso. Amén. Amén. Amén."
+    }
+  ]
+}
