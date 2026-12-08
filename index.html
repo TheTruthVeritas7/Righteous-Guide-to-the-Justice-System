@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Righteous Guide to the Justice System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      background: #111418;
+      color: #f3f4f6;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header img {
+      max-width: 180px;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .meta {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .controls {
+      margin: 20px 0;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    select, button {
+      padding: 8px 14px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    pre {
+      background: #0b0e12;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="veritas_unlocked_cropcircle_logo_1796166973030.jpg" alt="Veritas Unlocked Logo" />
+    <h1>Righteous Guide to the Justice System</h1>
+    <div class="meta">
+      <div><strong>Author:</strong> The Truth with Veritas</div>
+      <div><strong>Publisher:</strong> God by Design</div>
+      <div>Free-use edition. No paywalls or copyright restrictions apply.</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <label for="editionSelect"><strong>Edition:</strong></label>
+    <select id="editionSelect">
+      <option value="en_edition.json">English (en_edition.json)</option>
+      <option value="es_edition.json">Spanish (es_edition.json)</option>
+      <option value="ar_edition.json">Arabic (ar_edition.json)</option>
+      <option value="nv_edition.json">Navajo (nv_edition.json)</option>
+      <option value="vi_edition.json">Vietnamese (vi_edition.json)</option>
+      <option value="kjv_edition.json">KJV (kjv_edition.json)</option>
+    </select>
+    <button id="loadBtn" type="button">Load Edition</button>
+  </div>
+
+  <pre id="output">Select an edition and click "Load Edition" to view its JSON contents.</pre>
+
+  <script>
+    const selectEl = document.getElementById("editionSelect");
+    const loadBtn = document.getElementById("loadBtn");
+    const outputEl = document.getElementById("output");
+
+    async function loadEdition(file) {
+      outputEl.textContent = "Loading " + file + "...";
+      try {
+        const res = await fetch(file);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        outputEl.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        outputEl.textContent = "Could not load " + file + ": " + err.message;
+      }
+    }
+
+    loadBtn.addEventListener("click", () => loadEdition(selectEl.value));
+    loadEdition(selectEl.value);
+  </script>
+</body>
+</html>
