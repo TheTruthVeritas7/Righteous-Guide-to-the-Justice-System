@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36018277/README.md)
+
 # Righteous Guide to the Justice System
 Author: The Truth with Veritas
 Publisher: God by Design
